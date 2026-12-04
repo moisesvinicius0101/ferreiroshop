@@ -22,10 +22,10 @@ export default function Auth() {
       {errs[k] && <p id={`${k}-e`} className="mt-1 text-sm text-red-300">{errs[k]}</p>}</div>)
   return (
     <div className="mx-auto max-w-md px-4 py-14"><form onSubmit={(e) => void submit(e)} noValidate className="panel space-y-4 p-6">
-      <h1 className="text-center text-3xl text-gold">{mode === 'login' ? 'Entrar na guilda' : 'Criar conta'}</h1>
+      <h1 className="text-center text-xl text-gold">{mode === 'login' ? 'Entrar' : 'Criar conta'}</h1>
       {mode === 'register' && field('name', 'Nome')}{field('email', 'E-mail', 'email')}{field('password', 'Senha', 'password')}
       {fail && <p role="alert" className="text-red-300">{fail}</p>}
-      <button className="btn-ember w-full" disabled={busy}>{busy ? 'Abrindo os portões…' : mode === 'login' ? 'Entrar' : 'Criar conta'}</button>
+      <button className="btn-ember w-full" disabled={busy}>{busy ? 'Entrando…' : mode === 'login' ? 'Entrar' : 'Criar conta'}</button>
       <button type="button" className="w-full text-sm text-gold hover:underline" onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setErrs({}) }}>
         {mode === 'login' ? 'Ainda não tem conta? Cadastre-se' : 'Já tem conta? Entre'}</button></form></div>)
 }

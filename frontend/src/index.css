@@ -1,11 +1,14 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-@layer base{ body{@apply bg-void text-parch font-body text-lg antialiased;background-image:radial-gradient(ellipse at top,#2a1e45 0,#0b0812 55%);background-attachment:fixed}
- h1,h2,h3{@apply font-display tracking-wide} :focus-visible{@apply outline outline-2 outline-offset-2 outline-ember}
+@layer base{
+ body{@apply bg-void text-parch font-body text-[1.4rem] leading-tight antialiased;background:conic-gradient(#0f0a18 25%,#0b0812 0 50%,#0f0a18 0 75%,#0b0812 0) 0 0/8px 8px}
+ h1,h2,h3{@apply font-display leading-snug} img{image-rendering:pixelated}
+ svg.lucide{stroke-linecap:square;stroke-linejoin:miter}
+ :focus-visible{@apply outline outline-4 outline-offset-2 outline-gold}
  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}} }
 @layer components{
- .panel{@apply rounded-md border border-plum-600 bg-gradient-to-b from-plum-800 to-plum-900 shadow-[inset_0_1px_0_rgba(224,176,76,.12),0_8px_24px_rgba(0,0,0,.45)]}
- .btn{@apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 font-display text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed}
- .btn-ember{@apply btn bg-gradient-to-b from-ember to-ember-dark text-void hover:brightness-110 shadow-[0_0_18px_rgba(255,122,26,.35)]}
- .btn-ghost{@apply btn border border-gold/50 text-gold hover:bg-gold/10}
- .input{@apply w-full rounded border border-plum-600 bg-void/70 px-3 py-2 text-parch placeholder:text-parch/40 focus:border-ember}
+ .panel{@apply border-4 border-plum-600 bg-plum-800 shadow-[6px_6px_0_#000]}
+ .btn{@apply inline-flex items-center justify-center gap-2 border-4 border-black px-4 py-2.5 font-display text-xs transition active:translate-y-1 disabled:opacity-40 disabled:cursor-not-allowed}
+ .btn-ember{@apply btn bg-ember text-black shadow-[0_4px_0_#8a3a05] hover:bg-gold active:shadow-none}
+ .btn-ghost{@apply btn bg-plum-700 text-gold shadow-[0_4px_0_#000] hover:bg-plum-600 active:shadow-none}
+ .input{@apply w-full border-4 border-plum-600 bg-void px-3 py-2 text-parch placeholder:text-parch/40 focus:border-ember}
 }

@@ -20,7 +20,7 @@ export default function ChatWindow({ onClose }: { onClose: () => void }) {
       const reply = await sendMessageToAssistant({ message, history })
       const all = reply.productIds.length ? await getProducts() : []
       setMessages([...history, { id: crypto.randomUUID(), role: 'assistant', text: reply.text, products: all.filter((p) => reply.productIds.includes(p.id)) }])
-    } catch { setMessages([...history, { id: crypto.randomUUID(), role: 'assistant', text: 'A forja está sem fôlego agora. Tente de novo em instantes.' }]) }
+    } catch { setMessages([...history, { id: crypto.randomUUID(), role: 'assistant', text: 'Algo deu errado. Tente de novo.' }]) }
     finally { setLoading(false) }
   }
   const submit = (e: FormEvent) => { e.preventDefault(); void send(input) }
@@ -36,7 +36,7 @@ export default function ChatWindow({ onClose }: { onClose: () => void }) {
               <Link key={p.id} to={`/produtos/${p.id}`} onClick={onClose} className="mt-2 flex items-center gap-3 rounded border border-plum-600 bg-void/50 p-2 text-left hover:border-gold">
                 <ItemIcon product={p} size="sm" /><span><span className="block font-display text-sm">{p.name}</span><span className="text-sm text-gold">{formatPrice(p.price)}</span></span></Link>))}
           </div>))}
-        {loading && <p role="status" className="inline-block rounded bg-plum-700 px-3 py-2 text-parch/70">O ferreiro está pensando…</p>}
+        {loading && <p role="status" className="inline-block rounded bg-plum-700 px-3 py-2 text-parch/70">Pensando…</p>}
         {messages.length === 1 && <div className="flex flex-wrap gap-2">{SUGGESTIONS.map((s) => <button key={s} onClick={() => void send(s)} className="rounded-full border border-gold/40 px-3 py-1 text-left text-sm text-gold hover:bg-gold/10">{s}</button>)}</div>}
         <div ref={end} />
       </div>
