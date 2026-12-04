@@ -1,0 +1,11 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+@layer base{ body{@apply bg-void text-parch font-body text-lg antialiased;background-image:radial-gradient(ellipse at top,#2a1e45 0,#0b0812 55%);background-attachment:fixed}
+ h1,h2,h3{@apply font-display tracking-wide} :focus-visible{@apply outline outline-2 outline-offset-2 outline-ember}
+ @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}} }
+@layer components{
+ .panel{@apply rounded-md border border-plum-600 bg-gradient-to-b from-plum-800 to-plum-900 shadow-[inset_0_1px_0_rgba(224,176,76,.12),0_8px_24px_rgba(0,0,0,.45)]}
+ .btn{@apply inline-flex items-center justify-center gap-2 rounded px-5 py-2.5 font-display text-sm font-bold transition disabled:opacity-40 disabled:cursor-not-allowed}
+ .btn-ember{@apply btn bg-gradient-to-b from-ember to-ember-dark text-void hover:brightness-110 shadow-[0_0_18px_rgba(255,122,26,.35)]}
+ .btn-ghost{@apply btn border border-gold/50 text-gold hover:bg-gold/10}
+ .input{@apply w-full rounded border border-plum-600 bg-void/70 px-3 py-2 text-parch placeholder:text-parch/40 focus:border-ember}
+}
